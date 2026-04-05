@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Animated Clock</title>
+</head>
+<body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <form>
+        <h3>Clock Style</h3>
+
+        <div class="row">
+            <label for="face-color">Face Color</label>
+            <input type="color" id="face-color" value="#ffffff">
+        </div>
+
+        <div class="row">
+            <label for="border-color">Border Color</label>
+            <input type="color" id="border-color" value="#800000">
+        </div>
+
+        <div class="row">
+            <label for="number-lines-color">Number Lines Color</label>
+            <input type="color" id="number-lines-color">
+        </div>
+
+        <div class="row">
+            <label for="big-hands-color">Big Hands Color</label>
+            <input type="color" id="big-hands-color" value="#800000">
+        </div>
+
+        <div class="row">
+            <label for="second-hand-color">Second Hand Color</label>
+            <input type="color" id="second-hand-color" value="#FF7F50">
+        </div>
+
+        <div class="row">
+            <button id="save-image-btn">Save as Image</button>
+        </div>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

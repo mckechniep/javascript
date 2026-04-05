@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webpack App</title>
+    <script defer src="bundle.js"></script>
+  </head>
+  <body>
+    <h1>Webpack Starter</h1>
+    <h2>My Notes</h2>
+
+    <h2>Webpack Beginner Notes</h2>
+    <p>
+      What webpack is: a bundler. It reads your modules and produces output
+      files for the browser (often one main JS bundle).
+    </p>
+    <p>
+      Basic flow:
+      <code
+        >entry file -&gt; follow imports -&gt; build dependency graph -&gt; emit
+        output files</code
+      >.
+    </p>
+    <p>
+      Why we use it: browsers do not run your project structure directly the
+      same way Node does, so webpack packages modules into browser-ready assets.
+    </p>
+    <h2>Config Notes (webpack.config.js)</h2>
+    <p>
+      <code>mode</code>: sets defaults for optimization and debugging.
+      <code>development</code> is easier to debug; <code>production</code> is
+      optimized/minified.
+    </p>
+    <p>
+      <code>entry</code>: the starting file webpack begins reading from (your
+      app root module).
+    </p>
+    <p>
+      <code>output.path</code>: absolute folder where built files are written.
+      Webpack requires this to be an absolute path.
+    </p>
+    <p>
+      <code>output.filename</code>: name of the emitted bundle file (here:
+      <code>bundle.js</code>).
+    </p>
+    <p>
+      Modern ESM path style:
+      <code>fileURLToPath(new URL("./dist", import.meta.url))</code>. Older
+      style used <code>path.resolve(__dirname, "dist")</code>.
+    </p>
+    <h2>Understanding fileURLToPath(new URL("./dist", import.meta.url))</h2>
+    <p>
+      This expression builds an absolute path in modern ESM projects.
+      Webpack needs an absolute path for <code>output.path</code> and
+      <code>devServer.static.directory</code>.
+    </p>
+    <p>
+      Part 1: <code>import.meta.url</code> = the current file location as a URL
+      (not a normal path string).
+    </p>
+    <p>
+      Part 2: <code>new URL("./dist", import.meta.url)</code> = make a new URL
+      pointing to a <code>dist</code> folder next to the current config file.
+    </p>
+    <p>
+      Part 3: <code>fileURLToPath(...)</code> = convert that file URL into a
+      normal OS path string (what webpack expects).
+    </p>
+    <p>
+      Why we use this: in ESM, <code>__dirname</code> is not available by
+      default, so this is a clean modern replacement.
+    </p>
+    <p>
+      Common use cases: setting webpack output folder, static directory for dev
+      server, and any config path that must be absolute.
+    </p>
+    <p>
+      Dummy-folder example: if you want an absolute path to a different folder
+      like <code>../playground/assets</code>, use:
+      <code>fileURLToPath(new URL("../playground/assets", import.meta.url))</code>.
+    </p>
+    <p>
+      That example says: "from the current config file, go up one folder, then
+      into <code>playground/assets</code>, then convert to a normal absolute path."
+    </p>
+    <h2>NPM Commands Used So Far</h2>
+    <p>
+      <code>npm init -y</code>: creates a <code>package.json</code> using
+      defaults so your project can track scripts and dependencies.
+    </p>
+    <p>
+      Why we use it: webpack projects need <code>package.json</code> to store
+      commands like <code>npm run build</code> and package versions.
+    </p>
+    <p>
+      <code>npm install -D webpack webpack-cli</code>: installs webpack and the
+      CLI as devDependencies (build tools, not browser runtime code).
+    </p>
+    <p>
+      Why we use it: this gives your project a local <code>webpack</code>
+      command so npm scripts can bundle your app.
+    </p>
+    <p>
+      <code>npm install -D style-loader css-loader</code>: installs loaders so
+      webpack can process CSS imports from JavaScript files.
+    </p>
+    <p>
+      Why we use it: webpack handles JS by default; loaders teach it how to
+      handle other file types like CSS.
+    </p>
+    <h2>New Config Notes (CSS Loaders)</h2>
+    <p>
+      <code>module.rules</code> is where webpack defines how different file
+      types should be processed.
+    </p>
+    <p>
+      <code>test: /\.css$/</code> means this rule is for files ending in
+      <code>.css</code>.
+    </p>
+    <p>
+      Earlier, the CSS rule used
+      <code>use: ["style-loader", "css-loader"]</code>. Loaders run
+      right-to-left, so <code>css-loader</code> runs first, then
+      <code>style-loader</code>.
+    </p>
+    <p>
+      <code>css-loader</code> reads CSS and turns it into a JS module webpack
+      can bundle.
+    </p>
+    <p>
+      <code>style-loader</code> injects that CSS into the browser as a
+      <code>&lt;style&gt;</code> tag when your bundle runs.
+    </p>
+    <p>
+      In the current config, that loader has been replaced with
+      <code>MiniCssExtractPlugin.loader</code>. That means webpack now extracts
+      CSS into a separate built CSS file instead of injecting it through
+      JavaScript at runtime.
+    </p>
+    <p>
+      Result: when you import CSS in your JS entry/dependency files, styles are
+      still included in the build, but now they can be written into a separate
+      CSS asset rather than living only inside <code>bundle.js</code>.
+    </p>
+    <h2>mini-css-extract-plugin Notes</h2>
+    <p>
+      Command used:
+      <code>npm i -D mini-css-extract-plugin</code>.
+      <code>-D</code> means install as a devDependency because it is a build
+      tool.
+    </p>
+    <p>
+      What it is: a webpack plugin that pulls CSS out of the JavaScript bundle
+      and writes it into a separate CSS file.
+    </p>
+    <p>
+      Why we use it: in larger or production builds, serving CSS as its own
+      file is usually better than injecting it with JavaScript.
+    </p>
+    <p>
+      Main benefit: browsers can load CSS with a normal
+      <code>&lt;link rel="stylesheet"&gt;</code>, cache it separately, and start
+      applying styles without waiting for JavaScript to run first.
+    </p>
+    <p>
+      Difference from <code>style-loader</code>: <code>style-loader</code>
+      injects CSS into the page at runtime with a
+      <code>&lt;style&gt;</code> tag, while
+      <code>mini-css-extract-plugin</code> extracts CSS into a real output file
+      during the build.
+    </p>
+    <p>
+      Typical usage pattern: use <code>style-loader</code> in development for
+      simplicity and fast reloads, and use
+      <code>mini-css-extract-plugin</code> in production builds for better
+      output.
+    </p>
+    <p>
+      Typical config idea in <code>webpack.config.js</code>: import
+      <code>MiniCssExtractPlugin</code>, replace
+      <code>"style-loader"</code> in the CSS rule with
+      <code>MiniCssExtractPlugin.loader</code>, and add
+      <code>new MiniCssExtractPlugin()</code> to <code>plugins</code>. That is
+      the setup your current config now uses.
+    </p>
+    <p>
+      Common result: instead of all CSS being injected from
+      <code>bundle.js</code>, webpack emits a separate CSS file such as
+      <code>main.css</code> or <code>styles.css</code>.
+    </p>
+    <p>
+      Important note: this plugin extracts CSS. It does not minify CSS by
+      itself. Extraction and minification are related, but they are not the
+      same job.
+    </p>
+    <p>
+      If you also want smaller CSS output, that is usually handled by
+      production optimization/minification settings or a dedicated CSS
+      minimizer plugin.
+    </p>
+    <h2>html-webpack-plugin Notes</h2>
+    <p>
+      Command used: <code>npm i -D html-webpack-plugin</code>.
+      <code>-D</code> means install as a devDependency (build-time tool).
+    </p>
+    <p>
+      What it is: a webpack plugin that creates an HTML file for your build.
+    </p>
+    <p>
+      What it does: it can auto-insert the correct script tag(s) for your
+      bundle, so you do not have to manually maintain
+      <code>&lt;script src="bundle.js"&gt;</code>.
+    </p>
+    <p>
+      Why beginners use it: fewer mistakes from hand-editing HTML, especially
+      when output filenames or chunks change.
+    </p>
+    <p>
+      Typical setup in <code>webpack.config.js</code>: import the plugin, then
+      add <code>plugins: [new HtmlWebpackPlugin(...)]</code>.
+    </p>
+    <p>
+      Common options:
+      <code>template</code> = path to your source HTML (for example
+      <code>./src/index.html</code>). <code>filename</code> = output HTML name
+      in <code>dist</code> (default is <code>index.html</code>).
+      <code>inject</code> = where scripts are inserted (<code>head</code>,
+      <code>body</code>, or <code>true</code> auto).
+      <code>scriptLoading</code> = script behavior (for example
+      <code>defer</code>). <code>title</code> = page title (when template uses
+      it). <code>minify</code> = compress HTML in production builds.
+    </p>
+    <p>
+      Helpful idea: once this plugin is set up, webpack can generate/update
+      <code>dist/index.html</code> for you during builds.
+    </p>
+
+    <h2>webpack-dev-server Notes</h2>
+    <p>
+      Command used: <code>npm i -D webpack-dev-server</code>.
+      This installs a local development server for webpack.
+    </p>
+    <p>
+      What it is: a tool that serves your app from memory and auto-rebuilds when
+      files change.
+    </p>
+    <p>
+      Why we use it: faster feedback while coding. You do not need to run a full
+      build and manually refresh every time.
+    </p>
+    <p>
+      Script: <code>"dev": "webpack serve"</code>. Run with
+      <code>npm run dev</code>.
+    </p>
+    <p>
+      What happens when it runs: it starts a local server (for example,
+      <code>http://localhost:3003</code>), watches files, rebuilds changed
+      modules, and updates the browser.
+    </p>
+    <p>
+      Key <code>devServer</code> options in your config:
+      <code>static.directory</code> = where static files are served from
+      (<code>dist</code> here).
+      <code>port</code> = which local port to use.
+      <code>open</code> = auto-open browser.
+      <code>hot</code> = hot module replacement.
+      <code>compress</code> = gzip responses.
+      <code>historyApiFallback</code> = send unknown routes to
+      <code>index.html</code> for SPA routing.
+    </p>
+    <p>
+      Beginner tip: <code>npm run build</code> is for production-like output,
+      <code>npm run dev</code> is for day-to-day development.
+    </p>
+
+    <h2>Babel Notes</h2>
+    <p>
+      What Babel is: a JavaScript transpiler. It takes newer JavaScript syntax
+      and rewrites it into older syntax that more browsers can understand.
+    </p>
+    <p>
+      Why we use it: webpack bundles files together, but Babel focuses on the
+      JavaScript language itself. They solve different problems and are often
+      used together.
+    </p>
+    <p>
+      Backward compatibility: Babel helps older browsers run modern code. This
+      is useful when your source code uses newer features but some users still
+      have browsers that do not fully support them.
+    </p>
+    <p>
+      Important idea: Babel does not automatically convert everything forever in
+      every case. What it transforms depends on your Babel config, targets, and
+      presets.
+    </p>
+    <p>
+      Does Babel still change arrow functions to regular functions? Yes, it can.
+      With <code>@babel/preset-env</code>, if your target browsers do not fully
+      support arrow functions, Babel can transform them into older function
+      syntax. If your target browsers already support them, Babel may leave them
+      as arrow functions.
+    </p>
+    <p>
+      That means modern Babel is more selective than "always convert
+      everything." It checks what your target environments need and only applies
+      transforms that are necessary.
+    </p>
+    <p>
+      Also important: Babel mainly handles syntax/features. Some newer built-in
+      APIs may still need polyfills depending on what features you use.
+    </p>
+
+    <h2>Babel Install Command Notes</h2>
+    <p>
+      Command used:
+      <code>npm i babel-loader @babel/core @babel/preset-env -D</code>.
+    </p>
+    <p>
+      <code>babel-loader</code>: lets webpack pass JavaScript files through
+      Babel during the build.
+    </p>
+    <p>
+      <code>@babel/core</code>: the main Babel engine that does the transform
+      work.
+    </p>
+    <p>
+      <code>@babel/preset-env</code>: a smart preset that chooses which syntax
+      transforms to apply based on the environments you want to support.
+    </p>
+    <p>
+      <code>-D</code> means these are devDependencies. They are build tools used
+      while developing/building the app, not packages that run directly in the
+      browser as part of your app code.
+    </p>
+
+    <h2>Babel Webpack Config Notes</h2>
+    <p>
+      To use Babel with webpack, you add another rule inside
+      <code>module.rules</code> for JavaScript files.
+    </p>
+    <p>
+      Typical rule:
+      <code>
+        test: /\.js$/, exclude: /node_modules/, use: { loader: "babel-loader",
+        options: { presets: ["@babel/preset-env"] } }
+      </code>
+    </p>
+    <p>
+      <code>test: /\.js$/</code> means "apply this rule to JavaScript files."
+    </p>
+    <p>
+      <code>exclude: /node_modules/</code> means "do not transpile installed
+      packages by default." This keeps builds faster and avoids unnecessary
+      processing.
+    </p>
+    <p>
+      <code>loader: "babel-loader"</code> tells webpack to send matching JS
+      files through Babel before bundling them.
+    </p>
+    <p>
+      <code>options.presets: ["@babel/preset-env"]</code> tells Babel to use
+      the preset that adapts your code for the browser targets you want to
+      support.
+    </p>
+    <p>
+      So the Babel-related config change is not a replacement for your CSS rule.
+      It is usually an additional rule alongside the CSS loader rule you already
+      have.
+    </p>
+    <p>
+      Build flow with Babel added:
+      <code
+        >webpack reads JS -&gt; babel-loader sends it to Babel -&gt; Babel
+        transpiles modern syntax if needed -&gt; webpack bundles the result into
+        bundle.js</code
+      >.
+    </p>
+
+    <h2>Important Reminder</h2>
+    <p>
+      <code>npm run build</code> only builds files. It does not display your app
+      message by itself. You must load <code>index.html</code> in a browser so
+      <code>bundle.js</code> runs and logs to DevTools console.
+    </p>
+    <p>
+      Common issue: if the script tag is wrong (for example missing
+      <code>src</code>), the bundle will not load and no console output appears.
+    </p>
+
+    <h3>My Questions</h3>
+    <p>
+      Question: We have <code>&lt;script src="bundle.js"&gt;</code>, and
+      <code>src/index.js</code> and <code>message.js</code> have the message.
+      How do they end up in <code>bundle.js</code>? Does
+      <code>bundle.js</code> compile everything from <code>src/</code>?
+    </p>
+    <p>
+      Answer: Webpack starts at the entry file (<code>src/index.js</code>) and
+      follows each <code>import</code>. It bundles every file reachable from
+      that import graph (like <code>message.js</code>) into
+      <code>bundle.js</code>. It does not include every file in
+      <code>src/</code>, only imported/reachable files.
+    </p>
+  </body>
+</html>

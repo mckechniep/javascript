@@ -1,0 +1,38 @@
+ /* <form>
+        <h3>Clock Style</h3>
+        <div id="face">
+            Face Color <button id="face-btn"></button>
+        </div>
+        <div id="border">
+            Border Color <button id="border-btn"></button>
+        </div>
+        <div id="number-lines">
+            Number Lines Color <button id="number-lines-btn"></button>
+        </div>
+        <div id="hour-color">
+            Hour Hand Color <button id="hour-btn"></button>
+        </div>
+        <div id="minute-color">
+            Minute Hand Color <button id="minute-btn"></button>
+        </div>
+        <div id="save-image">
+            <button id="save-image-btn">Save as Image</button>
+        </div>
+    </form> */
+
+form {
+    display: block;
+    width: 30%;
+    padding: 10px 20px 30px 20px;
+    background-color: #f4f4f4;
+}
+
+button {
+    padding: 10px;
+    margin: 10px;
+}
+
+.row {
+    margin: 5px;
+    padding: 5px;
+}

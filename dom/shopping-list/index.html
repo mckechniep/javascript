@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+  <title>Shopping List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-list-check"></i>Shopping List</h1>
+    </header>
+      
+    <div class="form-group">
+      <input type="text" placeholder="Enter Item" id="item-input" />
+      <button id="add-button">+ Add Item</button>
+    </div>
+    <div class="filter">
+        <h3>Filter Items</h3>
+    </div>
+        
+
+    <ul class="item-list">
+    <li class="item">
+        <strong>Apples</strong>
+        <button class="remove-btn"><i class="fas fa-times"></i></button>
+    </li>
+    <li class="item">
+        <strong>Orange Juice</strong>
+        <button class="remove-btn"><i class="fas fa-times"></i></button>
+    </li>
+    <li class="item">
+        <strong>Oreos</strong>
+        <button class="remove-btn"><i class="fas fa-times"></i></button>
+    </li>
+    <li class="item">
+        <strong>Milk</strong>
+        <button class="remove-btn"><i class="fas fa-times"></i></button>
+    </li>
+    </ul>
+
+    <button class="clear-btn" id="clear">Clear All</button>
+  </div>
+  <script src="remove-elements.js"></script>
+</body>
+</html>

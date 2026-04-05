@@ -1,0 +1,176 @@
+/* <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./stylesheet.css">
+    <title>Random User Generator</title>
+  </head>
+  <body>
+    <h1>Random User Generator</h1>
+    <h2>Mini-Project</h2>
+    <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Default photo of a dude">
+    <div id="page">
+    <button id="generate-btn" type="button">Click Here to Generate User</button>
+      <div id="user-card">
+        <div id="user-name">
+          <h3>User's Name</h3>
+        </div>
+        <p id="email"><strong>Email:</strong> john@example.com</p>
+        <p id="phone"><strong>Phone:</strong> (555) 123-4567</p>
+        <p id="location"><strong>Location:</strong> New York, USA</p>
+        <p id="age"><strong>Age:</strong> 30</p>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
+ */
+
+      /* body {
+        margin: 0px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #page {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #generate-btn {
+        margin: 30px;
+        padding: 10px 0px;
+      }
+
+      #user-card {
+        color: white;
+        background-color: blue;
+        border: 1px solid black;
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px;
+      } */
+
+/* Global reset and layout */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f2f6fa;         /* soft neutral background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  color: #333;
+}
+
+h1, h2 {
+  margin: 10px 0;
+  text-align: center;
+  color: #003366;
+}
+
+/* Image styling */
+img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;                /* circular photo */
+  object-fit: cover;                 /* crops cleanly */
+  border: 3px solid #3399ff;         /* accent border */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  margin-bottom: 20px;
+}
+
+/* Page layout */
+#page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Button styling */
+#generate-btn {
+  position: relative;       /* create a positioning context */
+  display: inline-flex;     /* use flex for easy centering */
+  align-items: center;      /* vertical align center */
+  justify-content: center;  /* horizontal align center */
+  gap: 8px;                 /* small spacing if both visible (optional) */
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#generate-btn:hover {
+  background-color: #005fcc;
+  transform: translateY(-2px);        /* subtle lift on hover */
+}
+
+/* User Card */
+#user-card {
+  background-color: #d6ecff;          /* light-blue background */
+  color: #222;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+#user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Card content styling */
+#user-name h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #004b8d;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #004b8d;
+  padding-bottom: 4px;
+}
+
+#user-card p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+#user-card strong {
+  color: #000;
+  font-weight: 600;
+}
+
+.spinner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);  /* faint ring */
+  border-top: 2px solid #ffcc00;               /* gold slice for motion */
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* When loading state is active */
+#generate-btn.loading #spinner {
+  display: block;           /* show spinner */
+}
+
+#generate-btn.loading #btn-text {
+  visibility: hidden;       /* hide text but preserve layout space */
+}
